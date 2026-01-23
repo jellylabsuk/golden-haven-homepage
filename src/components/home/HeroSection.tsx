@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { BookOpen, ChevronDown } from "lucide-react";
-import { Lantern, NiqabSilhouette, ArchShape, DesertHorizon, Star8Point } from "@/components/icons/IslamicPatterns";
+import { Lantern, Star8Point } from "@/components/icons/IslamicPatterns";
+import AnimatedHeroIllustration from "./AnimatedHeroIllustration";
 
 const HeroSection = () => {
   return (
@@ -78,61 +79,14 @@ const HeroSection = () => {
             </div>
           </motion.div>
 
-          {/* Right: Illustration */}
+          {/* Right: Animated Hero Illustration */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
             className="relative flex items-center justify-center lg:justify-end"
           >
-            <div className="relative w-72 h-80 md:w-96 md:h-[420px]">
-              {/* Arch frame */}
-              <ArchShape className="absolute inset-0 w-full h-full text-gold/30" />
-              
-              {/* Desert horizon */}
-              <div className="absolute bottom-0 left-0 right-0 text-desert/40">
-                <DesertHorizon className="w-full h-24" />
-              </div>
-              
-              {/* Niqab silhouette with book */}
-              <motion.div 
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 text-desert"
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <NiqabSilhouette className="w-28 h-40 md:w-36 md:h-52" opacity={0.85} />
-              </motion.div>
-              
-              {/* Glowing lantern */}
-              <motion.div 
-                className="absolute top-12 right-8 text-gold"
-                animate={{ 
-                  y: [0, -6, 0],
-                  opacity: [0.7, 1, 0.7]
-                }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Lantern className="w-10 h-16 md:w-14 md:h-22" />
-                {/* Glow effect */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gold/20 rounded-full blur-xl" />
-              </motion.div>
-
-              {/* Stars */}
-              <motion.div
-                className="absolute top-20 left-12 text-gold/40"
-                animate={{ opacity: [0.4, 0.8, 0.4] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <Star8Point className="w-3 h-3" />
-              </motion.div>
-              <motion.div
-                className="absolute top-32 right-16 text-gold/30"
-                animate={{ opacity: [0.3, 0.7, 0.3] }}
-                transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-              >
-                <Star8Point className="w-4 h-4" />
-              </motion.div>
-            </div>
+            <AnimatedHeroIllustration className="w-72 h-80 md:w-96 md:h-[420px] lg:w-[450px] lg:h-[500px]" />
           </motion.div>
         </div>
       </div>
